@@ -43,15 +43,24 @@ class CalculatorBackEnd(InputParser):
     
     def resolve_system_input(self, input: str):
         if input == ">":
-            self.cursor_idx += 1
+            self.cursor_idx  = min(len(self.expression_str), self.cursor_idx+1)
         elif input == "<":
-            self.cursor_idx += -1
+            self.cursor_idx  = max(0, self.cursor_idx-1)
+
+        elif input == 'home':
+            self.cursor_idx  = 0
+        elif input == 'end':
+            self.cursor_idx  = len(self.expression_str)           
+
         elif input == 'clear':
             self.reset_memory()
+
         elif input == 'ans':
             self.ans()
+
         elif input == 'del':
             self.delete()
+            
         elif input == 'backspace':
             self.backspace()
 

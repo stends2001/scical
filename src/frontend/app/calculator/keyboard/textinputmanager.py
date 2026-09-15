@@ -55,5 +55,7 @@ class KeyBoardManagerMixin:
             'Delete'    : self.calculator.delete,
             'BackSpace' : self.calculator.backspace,
             'Left'      : lambda val = "<": self.calculator.resolve_system_input(val),
-            'Right'     : lambda val = ">": self.calculator.resolve_system_input(val),           
+            'Right'     : lambda val = ">": self.calculator.resolve_system_input(val), 
+            'Home'      : lambda val = "home" : self.calculator.resolve_system_input(val),
+            'End'       : lambda val = "end" : self.calculator.resolve_system_input(val)            
         }        

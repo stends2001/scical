@@ -6,6 +6,7 @@ The only thing you need to do in order to get this application to run, is runnin
 
 ## Project Structure
 
+```
 src/
 ├── backend/
 │   ├── calculator/
@@ -15,6 +16,7 @@ src/
     └── app/
         ├── calculator/
         └── plotter/
+```
 
 ## TODOs
 
