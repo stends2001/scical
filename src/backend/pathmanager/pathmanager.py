@@ -4,14 +4,20 @@ from pathlib import Path
 class PathManager:
 
     """ 
+    Class that manages paths.
+
+    Project root is resolved by looking for ``pyproject.toml``.
+
     Attributes
     ----------
-    - project_dir
-    - config
+    ``project_dir``
+    ``assets``
+    ``config``
     """
 
     def __init__(self):
         self.project_root = self._resolve_project_root()
+        self.assets       = os.path.join(self.project_root, 'assets')
         self.config       = os.path.join(self.project_root, 'config', 'config.yaml')
         
     def _resolve_project_root(self) -> str:
