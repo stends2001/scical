@@ -1,0 +1,19 @@
+light_mode:
+  green1      : "#37D664" 
+  green2      : "#8FCD94"
+  red1        : "#E65252"
+  red2        : '#F7A8A8'
+  main        : "#F3F3F3"
+  text        : "#1E1E1E"
+  background  : "#1E1E1E"
+  highlight   : "#CA7CC6"
+
+darm_mode :
+  green1      : "#37D664" 
+  green2      : "#8FCD94"
+  red1        : "#E65252"
+  red2        : '#F7A8A8'
+  main        : "#1E1E1E"
+  text        : "#D4D4D4"
+  background  : "#8A8A8A"
+  highlight   : "#CA7CC6"         
