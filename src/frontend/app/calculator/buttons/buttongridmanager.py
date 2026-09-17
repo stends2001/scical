@@ -91,7 +91,13 @@ class ButtonGridManagerMixin(ButtonAppearanceMixin):
             frame,
             text="Func",
             command=lambda: self.show_grid(1)
-        ).grid(row=0, column=1, sticky="nsew")      
+        ).grid(row=0, column=1, sticky="nsew") 
+
+        tk.Button(
+            frame,
+            text="Graphical",
+            command=lambda: print('Graphical Calculator doesnt exist yet!')
+        ).grid(row=0, column=2, sticky="nsew")                 
         
     def _init_grids(self, frame: tk.Frame) -> List[tk.Frame]:
         pages: List[tk.Frame] = []
