@@ -34,11 +34,12 @@ FUNCS: Dict[str, Callable[[float], float]] = {
 TOKEN_SPEC: List[Tuple[TokenTypes, str]] = [
     ("numerical",   r"\d+(\.\d+)?"),            # matches any number of digits possibly including decimals
     ("operator",   r"\*\*|[+\-*^/]"),           # matches **, +, \, -, *
-    ('function',    r"ln|exp|sqrt|asin|acos|atan|sin|cos|tan|fac|abs|int"),    
+    ('function',    r"ln|exp|sqrt|asin|acos|atan|sin|cos|tan|fac|abs|int|round"),    
     ("constant",    r"pi|e"),                   # matches constants: pi, e
     ("skip",        r"\s+"),                    # matches whitespace (we ignore it)
     ('parenthL',    r"\("),
     ('parenthR',    r"\)"),
+    ('comma',       r","),    
 ]
 regex = "|".join(f"(?P<{name}>{pattern})" for name, pattern in TOKEN_SPEC)
 

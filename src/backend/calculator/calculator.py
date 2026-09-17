@@ -36,6 +36,8 @@ class CalculatorBackEnd(InputParser):
                     print(out)       
                 case 'parenthR':
                     out += t.value
+                case 'comma':
+                    out += t.value
                 case "skip":
                     continue 
 

@@ -69,4 +69,4 @@ class Calculator(ConfigManagerMixin,
         if self._cursor_job is not None:
             self.root.after_cancel(self._cursor_job)
             self._cursor_job = None
-        self._cursor_visible = False            
+        self._cursor_visible = False       
