@@ -73,8 +73,8 @@ buttons_grid2 = [
     [
         Button('abs(x)',        'input',    'abs',             'abs'),
         Button('round(x,n)',    'input',    'round(x,n)',    'round(x,n)'),
-        Button('nPr',           'notimplemented',    'npr',             'npr'),
-        Button('nCr',           'notimplemented',    'nCr',             'nCr'),        
+        Button('nPr',           'input',    'nPr',             'nPr'),
+        Button('nCr',           'input',    'nCr',             'nCr'),        
     ],
     [             
         Button('(', 'input'),        

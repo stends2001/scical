@@ -31,14 +31,16 @@ FUNCS: Dict[str, Callable[[float], float]] = {
     'int'   : int,
     'round' : round,
     'log'   : math.log,
-    'root'  : root
+    'root'  : root,
+    'nPr'   : math.perm,
+    'nCr'   : math.comb 
 } 
 
 # Each rule describes HOW to recognize a piece of the string
 TOKEN_SPEC: List[Tuple[TokenTypes, str]] = [
     ("numerical",   r"\d+(\.\d+)?"),            # matches any number of digits possibly including decimals
     ("operator",   r"\*\*|[+\-*^/]"),           # matches **, +, \, -, *
-    ('function',    r"ln|exp|sqrt|asin|acos|atan|sin|cos|tan|fac|abs|int|round|log|root"),    
+    ('function',    r"ln|exp|sqrt|asin|acos|atan|sin|cos|tan|fac|abs|int|round|log|root|nPr|nCr"),    
     ("constant",    r"pi|e"),                   # matches constants: pi, e
     ("skip",        r"\s+"),                    # matches whitespace (we ignore it)
     ('parenthL',    r"\("),
