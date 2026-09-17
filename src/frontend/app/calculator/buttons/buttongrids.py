@@ -48,7 +48,7 @@ buttons_grid2 = [
     [
         Button('xⁿ',        'input', '**', "^"),
         Button('ⁿ√x',       'notimplemented'),
-        Button('logₙ(x)',   'notimplemented'),
+        Button('logₙ(x)',   'input', 'log(x, n)', 'log(x, n)'),
         Button('ln(x)',     'input',  'ln', 'ln'),
     ],
 
@@ -72,7 +72,7 @@ buttons_grid2 = [
     ],    
     [
         Button('abs(x)',        'input',    'abs',             'abs'),
-        Button('round(x,n)',    'notimplemented',    'round(x,n)',    'round(x,n)'),
+        Button('round(x,n)',    'input',    'round(x,n)',    'round(x,n)'),
         Button('nPr',           'notimplemented',    'npr',             'npr'),
         Button('nCr',           'notimplemented',    'nCr',             'nCr'),        
     ],
