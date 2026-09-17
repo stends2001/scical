@@ -13,5 +13,6 @@ class ColorPalette:
   highlight : str
   
   main: str 
-  text: str
+  button_text: str
+  expression_text: str
   background : str 

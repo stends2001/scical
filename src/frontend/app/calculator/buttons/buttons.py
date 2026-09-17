@@ -1,9 +1,7 @@
 from dataclasses import dataclass
 from typing import List, Iterator, Optional, Literal, Dict, Any
 
-from .appearance import input_button_appearance, system_button_appearance, warning_button_appearance, notimplemented_button_appearance, ans_button_appearance
-
-ButtonType = Literal['input','system','notimplemented', 'ans']
+ButtonType = Literal['input','system','notimplemented', 'ans','warning']
 
 @dataclass 
 class Button:
@@ -36,21 +34,6 @@ class Button:
             return self._representation
         else:
             return self.label
-    
-    @property
-    def appearance(self) -> Dict[str, Any]:
-        if self.type == 'input':
-            return input_button_appearance
-        elif self.type == 'system' and self.value in ['clear','del','backspace']:
-            return warning_button_appearance
-        elif self.type == 'system':
-            return system_button_appearance
-        elif self.type == 'ans':
-            return ans_button_appearance        
-        elif self.type == 'notimplemented':
-            return notimplemented_button_appearance
-        else:
-            raise ValueError(f'no appearance for this type of button {self.type}')
 
 @dataclass 
 class ButtonGrid:

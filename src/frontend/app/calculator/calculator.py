@@ -27,6 +27,7 @@ class Calculator(ConfigManagerMixin,
         self.pathmanager = PathManager()
 
         self.set_config()
+        self.set_theme()
         self.set_geometry()
         self.set_makeup()
         self.set_grid()
@@ -35,7 +36,8 @@ class Calculator(ConfigManagerMixin,
 
         self.cursor_idx      = 0
         self._cursor_visible = False   # is the cursor drawn right now?
-        self._cursor_job     = None    # handle to the pending after() call        
+        self._cursor_job     = None    # handle to the pending after() call     
+        
 
     def run(self):
         self.start_cursor_blink()

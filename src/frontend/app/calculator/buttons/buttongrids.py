@@ -35,9 +35,9 @@ buttons_grid1 = [
         Button('>', 'system'),                                 
     ],
     [
-        Button('CLEAR', 'system',   'clear',    _span   =2),    
-        Button('DEL',   'system',   'del',      col     =2),   
-        Button('⌫',   'system',   'backspace', col     =3)           
+        Button('CLEAR', 'warning',   'clear',    _span   =2),    
+        Button('DEL',   'warning',   'del',      col     =2),   
+        Button('⌫',   'warning',   'backspace', col     =3)           
     ],
 ]
 
@@ -83,9 +83,9 @@ buttons_grid2 = [
         Button('>', 'system'),                                 
     ],
     [
-        Button('CLEAR', 'system',   'clear',    _span   =2),    
-        Button('DEL',   'system',   'del',      col     =2),   
-        Button('⌫',   'system',   'backspace', col     =3)        
+        Button('CLEAR', 'warning',   'clear',    _span   =2),    
+        Button('DEL',   'warning',   'del',      col     =2),   
+        Button('⌫',   'warning',   'backspace', col     =3)        
     ],
 ]
 

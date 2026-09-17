@@ -2,11 +2,14 @@ from typing import List, TYPE_CHECKING
 import tkinter as tk
 from .buttongrids import GRID1, GRID2, ButtonGrid
 
+from ..colorpalette import ColorPalette
+
+from .appearance import ButtonAppearanceMixin
+
 if TYPE_CHECKING:
     from .....backend import CalculatorBackEnd
 
-
-class ButtonGridManagerMixin:
+class ButtonGridManagerMixin(ButtonAppearanceMixin):
     """
     Screens:
         - top: display
@@ -19,6 +22,7 @@ class ButtonGridManagerMixin:
     window_height:  int 
     window_width:   int
     cursor_idx:     int
+    color_palette: ColorPalette
 
     def set_grid(self):
         # initialize screens
@@ -35,9 +39,9 @@ class ButtonGridManagerMixin:
         self.show_grid(0)
 
     def _divide_screen(self) -> List[tk.Frame]:
-        top     = tk.Frame(self.root, bg="white", bd=5, relief="solid")
-        nav     = tk.Frame(self.root, bg="white", bd=5, relief="solid", height=40)
-        bottom  = tk.Frame(self.root, bg="white", bd=5, relief="solid")
+        top     = tk.Frame(self.root, bg=self.color_palette.main, bd=5, relief="solid")
+        nav     = tk.Frame(self.root, bg=self.color_palette.main, bd=5, relief="solid", height=40)
+        bottom  = tk.Frame(self.root, bg=self.color_palette.main, bd=5, relief="solid")
 
         top.pack(fill="both", expand=True)
 
@@ -59,7 +63,8 @@ class ButtonGridManagerMixin:
         tk.Label(
             frame,
             textvariable=self.expression_var,
-            bg="white", fg="black",
+            bg=self.color_palette.main, 
+            fg=self.color_palette.button_text,
             anchor="w",
             font=("Courier", 16)
         ).grid(row=0, column=0, sticky="nsew", padx=8, pady=(8, 2))
@@ -67,7 +72,8 @@ class ButtonGridManagerMixin:
         tk.Label(
             frame,
             textvariable=self.result_var,
-            bg="white", fg="gray40",
+            bg=self.color_palette.main, 
+            fg=self.color_palette.expression_text,
             anchor="e",
             font=("Courier", 22, "bold")
         ).grid(row=1, column=0, sticky="nsew", padx=8, pady=(2, 8))
@@ -94,7 +100,7 @@ class ButtonGridManagerMixin:
         frame.columnconfigure(0, weight=1)
 
         for _ in range(2):
-            page = tk.Frame(frame, bg="white")
+            page = tk.Frame(frame, bg=self.color_palette.main)
             page.grid(row=0, column=0, sticky="nsew")
 
             # important
@@ -104,6 +110,7 @@ class ButtonGridManagerMixin:
         return pages        
 
     def _fill_grid(self, GRID: ButtonGrid, idx: int):
+        self.set_button_appearances()
         frame: tk.Frame = self.grid_pages[idx]
         for row in range(GRID.nrow):
             frame.rowconfigure(row, weight=1)
@@ -121,8 +128,9 @@ class ButtonGridManagerMixin:
                 elif button.type == 'notimplemented':
                     func = lambda val = button.value: print(f'button with value {val} has not been implemented')
 
-                elif button.type == 'system' or button.type == 'ans':
-                    func = lambda val = button.value: self.calculator.resolve_system_input(val)
+                elif button.type in ['system','ans','warning']:
+                    func = lambda val = button.value,: self.calculator.resolve_system_input(val)
+                    
                 
                 else:
                     raise ValueError(f'unknown button type {button.type}')
@@ -131,7 +139,7 @@ class ButtonGridManagerMixin:
                     frame,
                     text    = button.label,
                     command = func,
-                    **button.appearance
+                    **self.button_appearances[button.type]
                 )
 
                 btn.grid(
