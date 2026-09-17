@@ -26,7 +26,8 @@ FUNCS: Dict[str, Callable[[float], float]] = {
     'tan'   : math.tan,
     'fac'   : math.factorial, # type: ignore
     'abs'   : abs, # type: ignore
-    'int'   : int
+    'int'   : int,
+    'round' : round
 } 
 
 # Each rule describes HOW to recognize a piece of the string
