@@ -2,7 +2,9 @@ from typing import Optional, Tuple, List
 import re 
 import math
 from typing import Dict, Callable
+
 from .token import TokenTypes, Token
+from .math_funcs import root
 
 supported_basic_operators   = ['/','*','-','+', '**']
 supported_advanced_operators= ['sqrt','ln']
@@ -28,14 +30,15 @@ FUNCS: Dict[str, Callable[[float], float]] = {
     'abs'   : abs, # type: ignore
     'int'   : int,
     'round' : round,
-    'log'   : math.log
+    'log'   : math.log,
+    'root'  : root
 } 
 
 # Each rule describes HOW to recognize a piece of the string
 TOKEN_SPEC: List[Tuple[TokenTypes, str]] = [
     ("numerical",   r"\d+(\.\d+)?"),            # matches any number of digits possibly including decimals
     ("operator",   r"\*\*|[+\-*^/]"),           # matches **, +, \, -, *
-    ('function',    r"ln|exp|sqrt|asin|acos|atan|sin|cos|tan|fac|abs|int|round|log"),    
+    ('function',    r"ln|exp|sqrt|asin|acos|atan|sin|cos|tan|fac|abs|int|round|log|root"),    
     ("constant",    r"pi|e"),                   # matches constants: pi, e
     ("skip",        r"\s+"),                    # matches whitespace (we ignore it)
     ('parenthL',    r"\("),

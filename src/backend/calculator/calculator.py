@@ -1,4 +1,5 @@
 from typing import Optional
+import re
 from ..parser import InputParser, CONSTANTS, FUNCS
 
 class CalculatorBackEnd(InputParser):
@@ -86,6 +87,10 @@ class CalculatorBackEnd(InputParser):
             
     def ans(self):
         result                      = str(self.evaluate())
+
+        if re.search(r'\.0+$', result):
+            result = result.split(".0")[0]
+
         self.expression_str         = result
         self.last_input_is_number   = True
         self.update_cursor()
