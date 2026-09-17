@@ -33,8 +33,7 @@ class CalculatorBackEnd(InputParser):
                 case 'parenthL':
                     out += t.value 
                 case "function":
-                    out += f"FUNCS['{t.value}']"  
-                    print(out)       
+                    out += f"FUNCS['{t.value}']"
                 case 'parenthR':
                     out += t.value
                 case 'comma':

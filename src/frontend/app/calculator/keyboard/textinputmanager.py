@@ -23,23 +23,7 @@ class KeyBoardManagerMixin:
             func()
 
         else:
-            print(f'currently unsuported key: keysym: {event.keysym}, char: {event.char}')
-            self.calculator.append_input(event.char)
-
-
-            # elif event.keysym in ['Shift_L', 'Shift_R']:
-            #     pass
-
-            # elif event.keysym in ['parenleft', 'parenright']:
-            #     if not self.calculator.bracket_opened:
-            #         self.calculator._add_brackets('open')
-            #     else:
-            #         self.calculator._add_brackets('close')
-
-            # else:
-            #     key = event.char
-            #     self.calculator.add_free_text(key)
-      
+            self.calculator.append_input(event.char)    
 
         self.refresh_display()
 
