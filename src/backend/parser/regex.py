@@ -2,12 +2,17 @@ import re
 
 from .constants import CONSTANTS
 from .functions import FUNCTIONS
+from .operators import OPERATORS
 
 TOKEN_SPEC = [
 
     ("numerical", r"\d+(?:\.\d+)?"),
 
-    ("operator",  r"\*\*|[+\-*^/]"),
+    ("operator",  r"(?:" + "|".join(
+        re.escape(name)
+        for name in sorted(OPERATORS, key=len, reverse=True)
+    ) + r")"),
+
 
     ("function",  r"(?:" + "|".join(
         re.escape(name)
