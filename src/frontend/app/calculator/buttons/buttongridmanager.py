@@ -1,6 +1,8 @@
 from typing import List, TYPE_CHECKING
 import tkinter as tk
-from .buttongrids import GRID1, GRID2, ButtonGrid
+from .buttongrid import ButtonGrid
+from .grid1 import GRID1
+from .grid2 import GRID2
 
 from ..colorpalette import ColorPalette
 
@@ -145,7 +147,7 @@ class ButtonGridManagerMixin(ButtonAppearanceMixin):
             for col, button in enumerate(button_row):
 
                 if button.type == 'input':
-                    func = lambda val = button.representation: self.calculator.append_input(val) # type: ignore
+                    func = lambda val = button.value: self.calculator.append_input(val) # type: ignore
 
                 elif button.type == 'notimplemented':
                     func = lambda val = button.value: print(f'button with value {val} has not been implemented')
