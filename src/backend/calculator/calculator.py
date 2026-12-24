@@ -1,6 +1,6 @@
 from typing import Optional
 import re
-from ..parser import InputParser, CONSTANTS, FUNCS
+from ..parser import InputParser, CONSTANTS, FUNCTIONS
 
 class CalculatorBackEnd(InputParser):
     """
@@ -41,7 +41,7 @@ class CalculatorBackEnd(InputParser):
                 case "skip":
                     continue 
 
-        return eval(out, {"__builtins__": {}, 'FUNCS' : FUNCS}, {})
+        return eval(out, {"__builtins__": {}, 'FUNCS' : FUNCTIONS}, {})
     
     def resolve_system_input(self, input: str):
         if input == ">":

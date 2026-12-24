@@ -1,4 +1,6 @@
 from .parser import (
     InputParser, Token,
-    CONSTANTS, FUNCS
 )
+
+from .functions import FUNCTIONS
+from .constants import CONSTANTS

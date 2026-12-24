@@ -1,76 +1,49 @@
-from typing import Optional, Tuple, List
+from typing import Optional, List
 import re 
-import math
-from typing import Dict, Callable
 
-from .token import TokenTypes, Token
-from .math_funcs import root
+from .tokens import TokenTypes, Token
 
-supported_basic_operators   = ['/','*','-','+', '**']
-supported_advanced_operators= ['sqrt','ln']
-supported_decimal           = '.'
-supported_math_numbers      = ['e', 'pi']
-
-CONSTANTS: Dict[str, float] = {
-    'e'     : math.e,
-    'pi'    : math.pi
-}
-
-FUNCS: Dict[str, Callable[[float], float]] = {
-    'ln'    : math.log,
-    'sqrt'  : math.sqrt,
-    'exp'   : math.exp,
-    'asin'  : math.asin,
-    'acos'  : math.acos,
-    'atan'  : math.atan,
-    'sin'   : math.sin,
-    'cos'   : math.cos,
-    'tan'   : math.tan,
-    'fac'   : math.factorial, # type: ignore
-    'abs'   : abs, # type: ignore
-    'int'   : int,
-    'round' : round,
-    'log'   : math.log,
-    'root'  : root,
-    'nPr'   : math.perm,
-    'nCr'   : math.comb 
-} 
-
-# Each rule describes HOW to recognize a piece of the string
-TOKEN_SPEC: List[Tuple[TokenTypes, str]] = [
-    ("numerical",   r"\d+(\.\d+)?"),            # matches any number of digits possibly including decimals
-    ("operator",   r"\*\*|[+\-*^/]"),           # matches **, +, \, -, *
-    ('function',    r"ln|exp|sqrt|asin|acos|atan|sin|cos|tan|fac|abs|int|round|log|root|nPr|nCr"),    
-    ("constant",    r"pi|e"),                   # matches constants: pi, e
-    ("skip",        r"\s+"),                    # matches whitespace (we ignore it)
-    ('parenthL',    r"\("),
-    ('parenthR',    r"\)"),
-    ('comma',       r","),    
-]
-regex = "|".join(f"(?P<{name}>{pattern})" for name, pattern in TOKEN_SPEC)
-
+from .regex import TOKEN_REGEX
 
 class InputParser:
+    """
+    Deals with expresion and tokenizes it.
+    """
+
     expression_str:         str 
     cursor_idx:             int
 
-    def append_input(self, input: str):
-        
+    def append_input(self, input: str) -> None:
+        """
+        Append new string into expression.
+        """
+
+        # current cursor is where input is appended
         idx = self.cursor_idx
 
+        # new expression:
+        #   old expression until idx
+        #   string to be appended
+        #   old expressin from idx
         self.expression_str = self.expression_str[:idx] + input + self.expression_str[idx:]
+
         self.update_cursor(len(input))
 
     @property
     def tokenized_expression(self)-> List[Token]:
+        """
+        Return expression in tokens.
+        """
 
-        tokens: List[Token] = []  # final output list
+        tokens: List[Token] = []  
 
-        # scan through the string left → right
-        for match in re.finditer(regex, self.expression_str):
+        for match in re.finditer(TOKEN_REGEX, self.expression_str):
 
+            # tokentype
             kind: TokenTypes = match.lastgroup      # type: ignore
-            value            = match.group()        # the actual text that was matched
+
+            # the actual text that was matched
+            value            = match.group()
 
             # ignore whitespace
             if kind == "skip":
