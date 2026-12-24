@@ -2,7 +2,6 @@ import os
 from pathlib import Path
 
 class PathManager:
-
     """ 
     Class that manages paths.
 
