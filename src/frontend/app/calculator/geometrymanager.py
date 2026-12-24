@@ -2,8 +2,8 @@ import tkinter as tk
 
 class GeometryManagerMixin:
     """
-    Calculator Mixin-class Geometry - manager
-    uses attributes set by CalculatorConfigMixin
+    Calculator Mixin-class Geometry - manager.
+    Uses attributes set by CalculatorConfigMixin to build windows.
     """
 
     root:           tk.Tk

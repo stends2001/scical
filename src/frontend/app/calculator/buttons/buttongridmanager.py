@@ -11,6 +11,22 @@ if TYPE_CHECKING:
 
 class ButtonGridManagerMixin(ButtonAppearanceMixin):
     """
+    Manager of grid of buttons.
+
+    Parameters
+    ----------
+    root : tk.Tk
+        The application root.
+    calculator : `CalculatorBackEnd`
+
+    window_height : int
+
+    window_width : int
+
+    cursor_idx : int
+
+    color_palette : ColorPalette
+
     Screens:
         - top: display
         - nav: navigation bars

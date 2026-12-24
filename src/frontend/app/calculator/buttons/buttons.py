@@ -6,7 +6,39 @@ ButtonType = Literal['input','system','notimplemented', 'ans','warning']
 @dataclass 
 class Button:
     """
-    Simple Button-dataclass with
+    Simple Button-dataclass with:
+
+    Parameters
+    ----------
+    label : str
+        Text that appears on the button.
+    type : ``ButtonType``
+        Type of button.
+    _value : str
+        ???
+    _representation: str
+        ???
+    _span : int | None
+        Number of columns to span. Default is 1.
+    col : int | None
+        Column in which to put button. If not supplied,
+        then what???
+
+    Examples
+    --------
+    >>> button_power = Button(
+    ...     'xⁿ',
+    ...     'input',
+    ...     '**', 
+    ...     "^"
+    ... )
+    >>> button_log = Button(
+    ...     'logₙ(x)',
+    ...     'input',
+    ...     'log(x, n)',
+    ...     'log(x, n)'
+    ... )
+
     """
     label:              str
     type:               ButtonType
@@ -43,14 +75,14 @@ class ButtonGrid:
     Parameters
     ----------
     buttons: List[List[Button]]
-        a list of rows of buttons
+        a list of rows of buttons.
     nrow: int
-        number of rows
+        number of rows.
     ncol: int
-        number of columns
+        number of columns.
 
     Methods
-    ------
+    ------_
     `__iter__()` loops through the entire list (returns rows of buttons)
     """
 

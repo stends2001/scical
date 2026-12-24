@@ -1,9 +1,11 @@
-from typing import Dict, Any
+from typing import Any
 
 from ..colorpalette import ColorPalette
 
 class ButtonAppearanceMixin:
-
+    """
+    Simple class that stores the appearance of the buttons.
+    """
     color_palette : ColorPalette
 
     def set_base_appearance(self):

@@ -6,6 +6,10 @@ if TYPE_CHECKING:
     from ....backend import PathManager
 
 class MakeupManagerMixin:
+    """
+    Calculator Mixin-class Makeup - manager.
+    Uses attributes set by CalculatorConfigMixin to set title and add icon.
+    """
 
     root:           tk.Tk
     title:          str

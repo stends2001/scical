@@ -47,7 +47,7 @@ buttons_grid1 = [
 buttons_grid2 = [
     [
         Button('xⁿ',        'input', '**', "^"),
-        Button('ⁿ√x',       'input', 'root(x, n), root(x, n)'),
+        Button('ⁿ√x',       'input', 'root(x, n)', 'root(x, n)'),
         Button('logₙ(x)',   'input', 'log(x, n)', 'log(x, n)'),
         Button('ln(x)',     'input',  'ln', 'ln'),
     ],
