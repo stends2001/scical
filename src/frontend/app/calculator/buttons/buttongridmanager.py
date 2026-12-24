@@ -114,7 +114,7 @@ class ButtonGridManagerMixin(ButtonAppearanceMixin):
         tk.Button(
             frame,
             text="Graphical",
-            command=lambda: print('Graphical Calculator doesnt exist yet!')
+            command=lambda: self.show_plotter()
         ).grid(row=0, column=2, sticky="nsew")                 
         
     def _init_grids(self, frame: tk.Frame) -> List[tk.Frame]:
@@ -178,4 +178,6 @@ class ButtonGridManagerMixin(ButtonAppearanceMixin):
     def show_grid(self, index: int):
         self.grid_pages[index].tkraise() # type: ignore                
 
-        
+    def show_plotter(self):
+            page = tk.Frame(frame, bg=self.color_palette.main)
+            page.grid(row=0, column=0, sticky="nsew")
