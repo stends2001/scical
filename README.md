@@ -7,15 +7,20 @@ The only thing you need to do in order to get this application to run, is runnin
 ## Project Structure
 
 ```
-src/
-├── backend/
-│   ├── calculator/
-│   ├── parser/
-│   └── pathmanager/
-└── frontend/
-    └── app/
-        ├── calculator/
-        └── plotter/
+scical
+├── assets
+|    └── themes.yaml             # colors for light and dark modes
+├── config
+|    └── config.yaml             # default config values
+├── src/
+|    ├── backend/
+|    │   ├── calculator/
+|    │   ├── parser/
+|    │   └── pathmanager/
+|    └── frontend/
+|        └── app/
+|            ├── calculator/
+|            └── plotter/
 ```
 
 ## TODOs
